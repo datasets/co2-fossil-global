@@ -6,8 +6,8 @@ In 2025, global fossil CO2 emissions were about 39.0 billion tonnes, up 0.9% fro
 
 ## Data
 
-- [data/global.csv](data/global.csv): the existing wide series in million metric tonnes of carbon (MtC), preserving its column names and whole-MtC rounding. Per-capita values are tonnes of carbon per person, rounded to two decimals. Total includes the source’s Other category, which is not a separate column in this legacy file; the listed components therefore do not sum exactly to Total.
-- [data/fuel-breakdown.csv](data/fuel-breakdown.csv): the source categories in million metric tonnes of CO2 (MtCO2), rounded to one decimal. The wide file converts these units using 12/44; do not compare MtC directly with MtCO2.
+- [data/global.csv](https://datahub.io/core/co2-fossil-global/_r/-/data/global.csv): the existing wide series in million metric tonnes of carbon (MtC), preserving its column names and whole-MtC rounding. Per-capita values are tonnes of carbon per person, rounded to two decimals. Total includes the source’s Other category, which is not a separate column in this legacy file; the listed components therefore do not sum exactly to Total.
+- [data/fuel-breakdown.csv](https://datahub.io/core/co2-fossil-global/_r/-/data/fuel-breakdown.csv): the source categories in million metric tonnes of CO2 (MtCO2), rounded to one decimal. The wide file converts these units using 12/44; do not compare MtC directly with MtCO2.
 
 Source revisions can change earlier observations. `archive/global-source.csv` preserves the full-precision Global rows used in this build. `archive/source.json` records the release DOI, version, publication date, licence, source URL and download fingerprints. Country-level source rows are not republished here.
 
