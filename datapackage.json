@@ -181,10 +181,12 @@
             "type": "quantitative",
             "axis": {
               "title": null,
-              "format": "d"
+              "format": "d",
+              "tickCount": 14
             },
             "scale": {
-              "zero": false
+              "zero": false,
+              "nice": false
             }
           },
           "y": {
