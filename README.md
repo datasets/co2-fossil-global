@@ -2,7 +2,7 @@ Global fossil CO2 emissions annually since 1750, from the latest published Globa
 
 ## What stands out
 
-In 2025, global fossil CO2 emissions were about 39.0 billion tonnes, up 0.9% from 2024 in GCP’s 2026v11 release. This is fossil CO2, including cement and other industrial sources; it excludes land-use change and other greenhouse gases.
+In 2025, global fossil CO2 emissions were about 39 billion tonnes, up 0.9% from 2024 in GCP’s 2026v11 release. This is fossil CO2, including cement and other industrial sources; it excludes land-use change and other greenhouse gases.
 
 ## Data
 
