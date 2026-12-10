@@ -1,0 +1,12 @@
+{
+  "contentExclude": [
+    "archive",
+    "scripts",
+    "tests",
+    ".github",
+    ".beads",
+    ".claude",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ]
+}

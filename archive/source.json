@@ -1,0 +1,13 @@
+{
+  "record_id": 23667912,
+  "doi": "10.5281/zenodo.23667912",
+  "version": "2026v11",
+  "published": "2026-10-26",
+  "license": "cc-by-4.0",
+  "url": "https://zenodo.org/api/records/23667912/files/GCB2026v11_MtCO2_flat.csv/content",
+  "file": "GCB2026v11_MtCO2_flat.csv",
+  "checksum": "md5:74b3acab5e94ab4513c0c1236b86286e",
+  "sha256": "51981027f2de992ed824c21f40a93784dc618db9348755d0c6e67441c921d30a",
+  "retrieved": "2026-12-10",
+  "global_snapshot_sha256": "3ecc3d5eda79027330f9a16eb3b7c1623045ae17140b7245164d6d08a95239e4"
+}

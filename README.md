@@ -1,35 +1,35 @@
-<a className="gh-badge" href="https://datahub.io/core/co2-fossil-global"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
+Global fossil CO2 emissions annually since 1750, from the latest published Global Carbon Project (GCP) fossil emissions release. The CSVs include the latest completed observation year available in that release, rather than a projection for the release year.
 
-Global CO2 emissions from fossil fuels annually since 1750 through 2024.
+## What stands out
+
+In 2025, global fossil CO2 emissions were about 39.0 billion tonnes, up 0.9% from 2024 in GCP’s 2026v11 release. This is fossil CO2, including cement and other industrial sources; it excludes land-use change and other greenhouse gases.
 
 ## Data
 
-Data comes from the [Global Carbon Project (GCP)](https://globalcarbonproject.org/) annual Global Carbon Budget release.
+- [data/global.csv](data/global.csv): the existing wide series in million metric tonnes of carbon (MtC), preserving its column names and whole-MtC rounding. Per-capita values are tonnes of carbon per person, rounded to two decimals. Total includes the source’s Other category, which is not a separate column in this legacy file; the listed components therefore do not sum exactly to Total.
+- [data/fuel-breakdown.csv](data/fuel-breakdown.csv): the source categories in million metric tonnes of CO2 (MtCO2), rounded to one decimal. The wide file converts these units using 12/44; do not compare MtC directly with MtCO2.
 
-- **Source:** Andrew, R. M., & Peters, G. P. (2025). *The Global Carbon Project's fossil CO2 emissions dataset* (2025v15). Zenodo. https://doi.org/10.5281/zenodo.17417124
-- **Coverage:** 1750–2024 (updated annually each December after the GCP release)
-- **Units:** `global.csv` values are in million metric tonnes of Carbon (MtC). `data/fuel-breakdown.csv` values are in million metric tonnes of CO2 (MtCO2).
+Source revisions can change earlier observations. `archive/global-source.csv` preserves the full-precision Global rows used in this build. `archive/source.json` records the release DOI, version, publication date, licence, source URL and download fingerprints. Country-level source rows are not republished here.
+
+## Source and licence
+
+Andrew, R. M., and Peters, G. P., *The Global Carbon Project’s fossil CO2 emissions dataset*. [Zenodo concept record](https://doi.org/10.5281/zenodo.5569234). The precise release citation is in `datapackage.json` and the archived source metadata. [GCP](https://globalcarbonproject.org/) publishes the primary dataset.
+
+The archived metadata records each release’s licence. Upstream GCP data for the 2026v11 release are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); retain attribution to the authors and source. The existing PDDL label covers the maintainers’ compilation only and does not remove upstream attribution requirements.
 
 ## Updating
 
-Run the update script to fetch the latest GCP data:
+The dataset is updated annually after the GCP release. The updater resolves the stable Zenodo concept record to its latest published version; it checks the file’s declared checksum and complete Global history before replacing data. A failed fetch, checksum mismatch or malformed source stops the run. There is no fallback to another source.
 
 ```bash
 python3 scripts/update.py
+python3 -m unittest discover -s tests -v
 ```
 
-This fetches the GCP flat CSV from Zenodo, filters for global aggregates, converts units, and overwrites `global.csv` and `data/fuel-breakdown.csv`. A GitHub Actions workflow runs this automatically each December.
+To reproduce the checked-in snapshot without network access:
 
-To update to a specific GCP release, edit the `GCP_URL` constant in `scripts/update.py`.
+```bash
+python3 scripts/update.py --offline
+```
 
-## Citation
-
-Please cite the upstream source as:
-
-> Andrew, R. M., & Peters, G. P. (2025). The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. https://doi.org/10.5281/zenodo.17417124
-
-## License
-
-This Data Package is licensed by its maintainers under the [Public Domain Dedication and License (PDDL)](http://opendatacommons.org/licenses/pddl/1.0/).
-
-Upstream data is licensed under [Creative Commons Attribution 4.0 International (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+The refresh workflow runs the shared DataPressr data gate before committing data, snapshot and release metadata to main. The monthly keepalive re-enables workflows disabled for inactivity; manually disabled workflows stay disabled.
