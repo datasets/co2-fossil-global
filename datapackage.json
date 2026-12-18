@@ -161,7 +161,7 @@
     },
     {
       "name": "graph",
-      "title": "Global fossil carbon emissions since 1750",
+      "title": "Fossil carbon emissions reached 10.6 billion tonnes of carbon in 2025, 20 times the 1900 level",
       "resources": [
         "global"
       ],
@@ -172,7 +172,7 @@
         "height": 340,
         "mark": {
           "type": "line",
-          "color": "#1d4ed8",
+          "color": "#111827",
           "strokeWidth": 1.8
         },
         "encoding": {
@@ -208,5 +208,5 @@
   ],
   "collection": "climate-change",
   "status": "monitored",
-  "description": "Annual global fossil CO2 emissions since 1750, from the latest published Global Carbon Project fossil emissions dataset. Includes a legacy wide series in MtC and a fuel breakdown in MtCO2."
+  "description": "The world emitted 39 billion tonnes of CO₂ from fossil fuels and cement in 2025, 20 times the 1900 level; coal is still the largest source at 16 billion tonnes. Annual global fossil CO₂ emissions since 1750 by fuel, from the Global Carbon Project, with a legacy series in tonnes of carbon."
 }

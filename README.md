@@ -1,4 +1,4 @@
-Global fossil CO2 emissions annually since 1750, from the latest published Global Carbon Project (GCP) fossil emissions release. The CSVs include the latest completed observation year available in that release, rather than a projection for the release year.
+The world emitted 39 billion tonnes of CO₂ from fossil fuels and cement in 2025, 20 times the 1900 level; coal is still the largest source at 16 billion tonnes. Global fossil CO2 emissions annually since 1750, from the latest published Global Carbon Project (GCP) fossil emissions release. The CSVs include the latest completed observation year available in that release, rather than a projection for the release year.
 
 ## What stands out
 
