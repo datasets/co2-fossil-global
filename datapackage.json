@@ -127,7 +127,7 @@
   "views": [
     {
       "name": "fuel-breakdown",
-      "title": "Global fossil CO2 emissions by fuel type",
+      "title": "Global fossil CO2 emissions are 20 times their 1900 level, at 39 billion tonnes in 2025",
       "description": "Annual global emissions by source category, in million metric tonnes of CO2 (MtCO2).",
       "resources": [
         "fuel-breakdown"
