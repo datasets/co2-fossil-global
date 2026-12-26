@@ -128,35 +128,120 @@
     {
       "name": "fuel-breakdown",
       "title": "Global fossil CO2 emissions are 20 times their 1900 level, at 39 billion tonnes in 2025",
-      "description": "Annual global emissions by source category, in million metric tonnes of CO2 (MtCO2).",
+      "description": "Fossil CO2 emitted worldwide each year, billion tonnes, by source. The top edge is the total.",
       "resources": [
         "fuel-breakdown"
       ],
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
-        "height": 420,
-        "marginLeft": 65,
-        "x": {
-          "label": "Year",
-          "tickFormat": ".0f"
-        },
-        "y": {
-          "label": "CO₂ Emissions (Mt)",
-          "grid": true
-        },
-        "color": {
-          "legend": true
-        },
-        "marks": [
+        "width": "container",
+        "height": 360,
+        "transform": [
           {
-            "type": "line",
-            "x": "year",
-            "y": "emissions_mt",
-            "stroke": "fuel",
-            "strokeWidth": 2,
-            "tip": true
+            "calculate": "datum.fuel === 'Solid Fuel' ? 'Coal' : datum.fuel === 'Liquid Fuel' ? 'Oil' : datum.fuel === 'Gas Fuel' ? 'Gas' : datum.fuel === 'Cement' ? 'Cement' : 'Flaring and other'",
+            "as": "Source"
+          },
+          {
+            "calculate": "toNumber(datum.emissions_mt)/1000",
+            "as": "gt"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 1900"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "gt",
+                "as": "gt"
+              }
+            ],
+            "groupby": [
+              "yr",
+              "Source"
+            ]
+          },
+          {
+            "calculate": "indexof(['Coal','Oil','Gas','Cement','Flaring and other'], datum.Source)",
+            "as": "ord"
           }
-        ]
+        ],
+        "mark": {
+          "type": "area"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 6
+            },
+            "scale": {
+              "domain": [
+                1900,
+                2025
+              ],
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "gt",
+            "type": "quantitative",
+            "stack": "zero",
+            "axis": {
+              "title": "Billion tonnes of CO2"
+            }
+          },
+          "order": {
+            "field": "ord"
+          },
+          "color": {
+            "field": "Source",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Coal",
+                "Oil",
+                "Gas",
+                "Cement",
+                "Flaring and other"
+              ],
+              "range": [
+                "#111827",
+                "#2563eb",
+                "#f59e0b",
+                "#8b929d",
+                "#d1d5db"
+              ]
+            },
+            "legend": {
+              "orient": "bottom",
+              "columns": 3
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "Source"
+            },
+            {
+              "field": "gt",
+              "title": "Billion tonnes",
+              "format": ".1f"
+            }
+          ]
+        }
       }
     },
     {
