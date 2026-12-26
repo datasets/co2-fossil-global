@@ -13,7 +13,7 @@ Source revisions can change earlier observations. `archive/global-source.csv` pr
 
 ## Source and licence
 
-Andrew, R. M., and Peters, G. P., *The Global Carbon Project’s fossil CO2 emissions dataset*. [Zenodo concept record](https://doi.org/10.5281/zenodo.5569234). The precise release citation is in `datapackage.json` and the archived source metadata. [GCP](https://globalcarbonproject.org/) publishes the primary dataset.
+Andrew, R. M., and Peters, G. P., *The Global Carbon Project’s fossil CO2 emissions dataset*. [Zenodo concept record](https://doi.org/10.5281/zenodo.5569234). The precise release citation is in `datapackage.json` and the archived source metadata. [GCP](https://www.globalcarbonproject.org/) publishes the primary dataset.
 
 The archived metadata records each release’s licence. Upstream GCP data for the 2026v11 release are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); retain attribution to the authors and source. The existing PDDL label covers the maintainers’ compilation only and does not remove upstream attribution requirements.
 
