@@ -183,11 +183,8 @@
               "tickCount": 6
             },
             "scale": {
-              "domain": [
-                1900,
-                2025
-              ],
-              "nice": false
+              "nice": false,
+              "domainMin": 1900
             }
           },
           "y": {
