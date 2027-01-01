@@ -4,6 +4,10 @@ Half of all the CO₂ ever released from fossil fuels has come in the last 30 ye
 
 In 2025, global fossil CO2 emissions were about 39 billion tonnes, up 0.9% from 2024 in GCP’s 2026v11 release. This is fossil CO2, including cement and other industrial sources; it excludes land-use change and other greenhouse gases.
 
+## Stories from this data
+
+- [Fossil fuel CO₂ emissions since 1750: 270 years of burning](https://datahub.io/blog/270-years-of-burning-the-story-behind-global-co2-data): In 1750 people released almost no carbon dioxide from fossil fuels. By 2023 it was over 37 billion tonnes a year.
+
 ## Data
 
 - [data/global.csv](https://datahub.io/core/co2-fossil-global/_r/-/data/global.csv): the existing wide series in million metric tonnes of carbon (MtC), preserving its column names and whole-MtC rounding. Per-capita values are tonnes of carbon per person, rounded to two decimals. Total includes the source’s Other category, which is not a separate column in this legacy file; the listed components therefore do not sum exactly to Total.
